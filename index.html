@@ -1,55 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet"/>
-    <link href="css/style.css" rel="stylesheet" />
-
-    <script src="js/script.js" type="text/javascript" defer></script>
-
-    <title>Pokedex</title>
-  </head>
-
-  <body>
-    <div data-poke-card class="poke-card">
-        
-        <div data-poke-img-container class="img-container">
-            <img 
-            data-poke-img class="poke-img" 
-            src="/img/picachu.gif"
-            />
-        </div>
-        <div class="name-number">
-            <div ></div>
-            <div ></div>
-        </div>
-
-        <h2>
-            <span data-poke-id></span> 
-            <span data-poke-name>Pokedex</span>
-        </h2>
-
-        <div class="types-stats">
-          <div data-poke-types class="poke-types"></div>
-          <div data-poke-stats class="poke-stats"></div>
-        </div>
-        
-        
-        <form class="form" action="" onsubmit="searchPokemon(event)">
-            <input
-            id="placeholder-text" 
-            type="text" 
-            name="pokemon" 
-            autocomplete="off"
-            placeholder="Name or number"
-            required
-            />
-        </form> 
-    </div>
-  </body>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Pokémon por nome ou número e compare seus atributos.">
+  <title>Pokédex • Explorador</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="wrap brand"><span class="brand-icon" aria-hidden="true">◉</span><div><strong>Pokédex</strong><small>EXPLORADOR</small></div><span class="version">V2.0</span></div></header>
+  <main class="wrap">
+    <section class="intro"><p class="eyebrow">EXPLORE O MUNDO POKÉMON</p><h1>Qual Pokémon você quer encontrar?</h1><p>Consulte espécies, habilidades e atributos em uma só interface.</p></section>
+    <form id="search-form" role="search"><label for="pokemon">Nome ou número da Pokédex</label><div class="search"><input id="pokemon" name="pokemon" autocomplete="off" maxlength="80" placeholder="Ex.: pikachu ou 25" required><button type="submit">Buscar</button></div><div class="chips" aria-label="Atalhos de busca"><button type="button" data-query="1">Bulbasaur</button><button type="button" data-query="4">Charmander</button><button type="button" data-query="7">Squirtle</button><button type="button" data-query="25">Pikachu</button></div></form>
+    <div id="status" class="status" role="status" aria-live="polite">Escolha um Pokémon para começar.</div>
+    <section id="result" class="result" aria-label="Ficha do Pokémon" hidden>
+      <article class="identity">
+        <div class="card-head"><span id="poke-id" class="number"></span><button type="button" id="favorite" class="icon-button" aria-pressed="false">☆ Favoritar</button></div>
+        <div class="art"><img id="poke-image" alt="" hidden><span id="image-placeholder" aria-hidden="true">◉</span></div>
+        <h2 id="poke-name"></h2><div id="types" class="types"></div>
+        <dl class="measurements"><div><dt>Altura</dt><dd id="height">—</dd></div><div><dt>Peso</dt><dd id="weight">—</dd></div><div><dt>XP base</dt><dd id="experience">—</dd></div></dl>
+        <nav aria-label="Navegação entre Pokémon" class="nav"><button type="button" id="previous">← Anterior</button><button type="button" id="next">Próximo →</button></nav>
+      </article>
+      <article class="details"><p class="eyebrow">FICHA TÉCNICA</p><h2>Atributos base</h2><div id="stats"></div><p class="total">Total <strong id="total"></strong></p><h3>Habilidades</h3><ul id="abilities" class="abilities"></ul></article>
+    </section>
+    <section class="saved"><div class="section-head"><h2>Meus favoritos</h2><span id="favorite-count" class="muted"></span></div><p class="muted">Sua coleção fica salva neste navegador.</p><div id="favorites" class="favorites"></div></section>
+  </main>
+  <footer class="wrap">Projeto de fãs para estudo • Dados e sprites: <a href="https://pokeapi.co/" rel="noopener noreferrer">PokéAPI</a> • Pokémon pertence aos respectivos titulares.</footer>
+</body>
 </html>
